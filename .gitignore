@@ -1,0 +1,53 @@
+# Build output (rustc, Cargo, and the HTML copies tests leave under target/test-output)
+/target/
+**/*.rs.bk
+*.pdb
+
+# Developer screenshot and audit scratch space
+/shots/
+
+# Local desk data, safety copies and pictures. The real desk lives in
+# %APPDATA%\FirstServe (or ~/.firstserve); these catch copies made by running
+# the app or a check from inside this folder.
+/data.json
+/firstserve-data/
+/snapshots/
+/pictures/
+*.json.bak
+
+# Build, test and screenshot logs from local check runs
+*.log
+/*.txt
+/f32-check.json
+
+# Optional local settings, keys and certificates
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+secrets.json
+
+# Browser profiles used for headless phone-page checks
+/*-profile/
+/chrome-profile/
+/.chrome-profile/
+/edge-profile/
+
+# Generated posters, flyers and spreadsheet exports
+/*.pdf
+/*.ics
+/*.csv
+
+# Internal handoff notes and scratch docs
+/HANDOFF.md
+
+# Editors and operating-system clutter
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.lnk

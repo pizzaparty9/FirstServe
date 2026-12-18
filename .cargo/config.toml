@@ -1,0 +1,15 @@
+# Build firstserve.exe so the C runtime is linked inside the program.
+#
+# Without this, the exe asks Windows for VCRUNTIME140.dll. That file is not
+# part of Windows: it only arrives with Visual Studio or the "Microsoft Visual
+# C++ Redistributable". On a normal PC it is missing, so double-clicking the
+# program does nothing and Windows reports that VCRUNTIME140.dll was not found.
+# Linking the runtime in makes the one exe self-contained.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.i686-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
